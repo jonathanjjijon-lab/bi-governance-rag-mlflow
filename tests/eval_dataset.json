@@ -1,0 +1,82 @@
+[
+  {
+    "id": "eval_01",
+    "question": "When are production BI deployments prohibited, and what is the only exception?",
+    "expected_answer": "Production promotions are prohibited during monthly financial close (the last 2 business days of the month and the first 3 business days of the following month). Only Severity 1 hotfixes jointly approved by the Head of IT and the Risk Officer are exempt.",
+    "expected_source": "01_bi_lifecycle_governance.md",
+    "expected_section": "3. Promotion Workflow (DEV -> TEST -> PROD)",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_02",
+    "question": "What happens to a report with zero unique views for 180 consecutive days?",
+    "expected_answer": "It is flagged as an archival candidate. Business Owners have 30 calendar days to justify retention; otherwise it is moved to a read-only ARCHIVE repository where metadata and snapshots are kept for 5 years before permanent deletion.",
+    "expected_source": "01_bi_lifecycle_governance.md",
+    "expected_section": "4. Deprecation and Archival",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_03",
+    "question": "Can a BI_Developer edit dashboards directly in PROD?",
+    "expected_answer": "No. Direct authoring or ad-hoc editing in PROD is strictly prohibited, and the BI_Developer role holds authoring rights only in DEV and read-only access in TEST, with no write permissions in PROD.",
+    "expected_source": "02_rbac_access_control.md",
+    "expected_section": "2. Role Definitions",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_04",
+    "question": "Under what conditions is anonymous Publish to Web sharing allowed?",
+    "expected_answer": "Anonymous public links such as Publish to Web are strictly prohibited for Internal, Confidential, and Restricted datasets. They are allowed only for explicitly classified Public datasets with written approval from both the Data Owner and Information Security (InfoSec).",
+    "expected_source": "02_rbac_access_control.md",
+    "expected_section": "3. External Sharing and Publish to Web Prohibition",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_05",
+    "question": "When is an unused paid BI authoring license reclaimed?",
+    "expected_answer": "Paid authoring or premium BI licenses with no active usage for 60 consecutive days are automatically flagged and reclaimed into the central pool after a 7-day email notice to the user and manager.",
+    "expected_source": "02_rbac_access_control.md",
+    "expected_section": "4. Access Approval, Recertification, and Revocation",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_06",
+    "question": "How often must BI workspace permissions be recertified?",
+    "expected_answer": "Quarterly (every 90 days) for Confidential and Restricted workspaces, and semi-annually (every 180 days) for Internal workspaces.",
+    "expected_source": "02_rbac_access_control.md",
+    "expected_section": "4. Access Approval, Recertification, and Revocation",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_07",
+    "question": "How quickly must BI access be revoked when an employee leaves?",
+    "expected_answer": "Within 24 hours of notification for voluntary departures or role transfers, and the same business day for involuntary terminations.",
+    "expected_source": "02_rbac_access_control.md",
+    "expected_section": "4. Access Approval, Recertification, and Revocation",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_08",
+    "question": "What is the required escalation timeline if a Tier 1 regulatory report refresh fails?",
+    "expected_answer": "BI Platform Engineering must acknowledge the alert within 15 minutes, notify affected Business Owners within 30 minutes, open a Severity 1 incident ticket, and deliver a written Root Cause Analysis (RCA) within 3 business days of resolution.",
+    "expected_source": "03_reporting_sla_data_quality.md",
+    "expected_section": "3. Data Quality Controls and Incident Escalation",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_09",
+    "question": "How long must BI audit logs and permission changes be retained?",
+    "expected_answer": "For a minimum retention period of 7 years in tamper-evident, append-only audit storage.",
+    "expected_source": "03_reporting_sla_data_quality.md",
+    "expected_section": "4. Audit Logging and Retention",
+    "expected_abstain": false
+  },
+  {
+    "id": "eval_10",
+    "question": "What is the monthly per-user licensing cost of Meridian Regulated Bank's BI software?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_section": null,
+    "expected_abstain": true
+  }
+]
