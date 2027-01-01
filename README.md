@@ -101,3 +101,20 @@ docker compose up --build
 
 **Jonathan Jijón** — Senior BI & Data Platform Engineer | M.Sc. in AI Candidate  
 Connect on [LinkedIn](https://www.linkedin.com/in/jonathan-jijon) | Quito, Ecuador (UTC-5)
+
+## Empirical Evaluation (MLflow Retrieval Baseline)
+
+Evaluated locally using ChromaDB (`all-MiniLM-L6-v2`, cosine distance) and MLflow (`sqlite:///mlflow.db`) across 3 chunking configurations on `tests/eval_dataset.json` (9 answerable policy queries + 1 out-of-scope abstention check, `min_similarity=0.30`, `--retrieval-only`):
+
+| Run ID | Config | Chunk / Overlap | Top-K | Source Hit | Section Hit | MRR | Abstain Acc (Retrieval-Only) | Avg Latency (ms) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `59b658aa` | `small_chunks_k2` | 400 / 60 | 2 | 1.00 | 1.00 | 1.00 | 0.00 | 116.8 |
+| `7a857f56` | `balanced_chunks_k3` | 700 / 100 | 3 | 1.00 | 1.00 | 0.94 | 0.00 | 118.1 |
+| `17ce7a3a` | `large_chunks_k4` | 1200 / 150 | 4 | 1.00 | 1.00 | 0.94 | 0.00 | 120.2 |
+
+### Key LLMOps Finding: Why Cosine Thresholding Alone Is Insufficient
+Inspecting per-query similarities on the top configuration (`small_chunks_k2`) revealed an overlap between domain-adjacent unanswerable queries and answerable queries:
+- **Answerable queries (`eval_01`–`eval_09`):** `0.4010`–`0.6782` (lowest: `eval_02` at `0.4010`).
+- **Out-of-scope query (`eval_10`, BI software monthly cost):** `0.4639` due to shared entity/domain vocabulary (*Meridian Regulated Bank*, *BI*, *licensing*).
+
+Because no single dense-similarity cutoff cleanly separates `0.4010` from `0.4639` without introducing false abstentions, the pipeline uses a **two-stage guardrail**: a conservative similarity floor (`0.30`) to filter clear off-topic noise, paired with grounded LLM generation instructed to emit `ABSTAIN:` when retrieved excerpts lack direct evidence.

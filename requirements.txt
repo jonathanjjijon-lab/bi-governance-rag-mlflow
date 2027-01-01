@@ -5,3 +5,4 @@ python-dotenv
 mlflow
 chromadb
 httpx
+tokenizers==0.20.3
